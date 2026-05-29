@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<ul class="page-list">
+  {% for page in pages %}
+  <li class="page-list-item">
+    <a class="page-link" href="{{ page.url }}">{{ page.title }}</a>
+    {% if page.date %}<time class="page-date" datetime="{{ page.date.isoformat() }}">{{ page.date.strftime("%b %d, %Y") }}</time>{% endif %}
+    {% if page.summary %}<p class="page-summary">{{ page.summary }}</p>{% endif %}
+    {% if page.tags %}
+    <span class="tags">
+      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </span>
+    {% endif %}
+  </li>
+  {% else %}
+  <li class="empty">No pages yet. Create one with <code>markit new "My Post"</code>.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
